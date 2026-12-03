@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b84f83">
+<meta name="description" content="Bingo del bebé: llama los 26 objetos en orden aleatorio con voz en español.">
+<title>Bingo del Bebé</title>
+<style>
+:root {
+  --pink:#b84f83; --pink-dark:#81385d; --pink-soft:#f8e8f0;
+  --cream:#fffaf2; --lav:#e9ddf3; --blue:#e3eff6; --gold:#e6b95d;
+  --ink:#493b45; --muted:#806f7a; --white:#fff;
+  --shadow:0 12px 34px rgba(102,53,79,.12);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--cream)}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#f9e7f0 0,transparent 25rem),radial-gradient(circle at 94% 18%,#e9e2f4 0,transparent 22rem),var(--cream)}
+button,select{font:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid #5f94b5;outline-offset:3px}
+.app{width:min(100%,920px);margin:0 auto;padding:20px 18px 38px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.brand{font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-dark)}
+.pill{font-size:.75rem;font-weight:800;color:var(--pink-dark);background:#fff;padding:8px 12px;border-radius:999px;border:1px solid #f0d3e1}
+.hero{text-align:center;padding:12px 10px 20px}
+.hero .icon{font-size:2.8rem;line-height:1.2}
+h1{margin:4px 0 7px;color:var(--pink-dark);font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;letter-spacing:-.04em}
+.subtitle{margin:0;color:var(--muted);font-weight:600}
+.panel{background:rgba(255,255,255,.86);border:1px solid #f0dce6;border-radius:26px;box-shadow:var(--shadow)}
+.game{padding:clamp(16px,4vw,28px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:var(--pink-soft);border-radius:18px;padding:13px;text-align:center}
+.stat:nth-child(2){background:var(--blue)}
+.stat strong{display:block;font-size:1.8rem;color:var(--pink-dark);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.current{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 12px;border-radius:22px;background:linear-gradient(145deg,#fff8fb,#fffaf1);border:1px dashed #e6c1d2}
+.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:900}
+.item-image{width:116px;height:116px;object-fit:contain;display:block;margin:9px 0 3px}
+.item-name{font-size:clamp(1.8rem,6vw,3.2rem);font-weight:950;color:var(--pink-dark);line-height:1.05;max-width:100%;overflow-wrap:anywhere}
+.item-sub{margin-top:11px;color:var(--muted);font-size:.92rem}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{min-height:56px;border-radius:16px;padding:13px 16px;font-weight:900;letter-spacing:.01em;transition:transform .08s ease,filter .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#c65e91,#a94475);box-shadow:0 7px 17px rgba(184,79,131,.2)}
+.btn-secondary{color:var(--pink-dark);background:#f6e7ee;border:1px solid #eed0df}
+.btn-soft{color:#594b55;background:#f2edf2;border:1px solid #e8dfe7}
+.btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.small-actions{display:flex;gap:10px;margin-top:10px}
+.small-actions .btn{flex:1;min-height:46px;font-size:.92rem}
+.auto-box{margin-top:14px;padding:15px;border-radius:18px;background:#fff9ef;border:1px solid #f0e2c7}.auto-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.auto-box label{display:block;font-size:.82rem;font-weight:850;color:var(--pink-dark);margin-bottom:7px}.auto-box select{min-height:48px}.auto-box .btn{width:100%;min-height:48px}.voice-box{margin-top:18px;padding:16px;border-radius:18px;background:#fbf7fb;border:1px solid #eee3ec}
+.voice-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.voice-head strong{font-size:.92rem;color:var(--pink-dark)}
+.voice-status{font-size:.78rem;color:var(--muted);font-weight:700}
+.voice-controls{display:grid;grid-template-columns:1fr auto;gap:9px}
+select{width:100%;min-width:0;border:1px solid #e5d4df;background:#fff;border-radius:12px;padding:11px 12px;color:var(--ink)}
+.voice-note{font-size:.78rem;color:var(--muted);line-height:1.45;margin:9px 0 0}
+.history{margin-top:18px;padding:18px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.section-title h2{font-size:1.05rem;margin:0;color:var(--pink-dark)}
+.section-title span{font-size:.78rem;color:var(--muted);font-weight:700}
+.history-list{display:flex;flex-wrap:wrap;gap:8px;min-height:34px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:#f6edf2;color:#67525e;font-size:.84rem;font-weight:750}
+.chip .n{color:var(--pink);font-variant-numeric:tabular-nums}
+.empty{font-size:.88rem;color:var(--muted);padding:5px 0}
+.footer{text-align:center;color:var(--muted);font-size:.77rem;margin:16px 8px 0;line-height:1.45}
+.modal-backdrop{position:fixed;inset:0;background:rgba(47,30,42,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,440px);padding:24px;border-radius:26px;background:#fffafc;box-shadow:0 24px 80px rgba(30,10,22,.25);text-align:center;border:1px solid #f0dce6}
+.modal .big{font-size:3rem}
+.modal h2{margin:8px 0;color:var(--pink-dark);font-size:1.8rem}
+.modal p{margin:0 0 18px;color:var(--muted);line-height:1.45}
+.modal-buttons{display:grid;gap:10px}
+.modal-buttons .btn{min-height:58px;font-size:1.05rem}
+.hidden{display:none!important}
+@media(min-width:700px){.app{padding-top:28px}.game{padding:28px 34px}.current{min-height:290px}.history{padding:22px}}
+@media(max-width:430px){.app{padding-left:12px;padding-right:12px}.topline{margin-bottom:6px}.actions{grid-template-columns:1fr}.small-actions{flex-direction:row}.voice-controls{grid-template-columns:1fr}.voice-controls .btn{min-height:45px}.auto-controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topline">
+    <div class="brand">Una celebración para recordar</div>
+    <div class="pill">🩷 Baby shower</div>
+  </div>
+  <header class="hero">
+    <div class="icon" aria-hidden="true">🍼 🎀 ⭐</div>
+    <h1>Bingo del Bebé</h1>
+    <p class="subtitle">¡Que comience la diversión!</p>
+  </header>
+
+  <section class="panel game" aria-label="Panel del juego">
+    <div class="stats">
+      <div class="stat"><strong id="calledCount">0</strong><span>Objetos cantados</span></div>
+      <div class="stat"><strong id="remainingCount">26</strong><span>Por salir</span></div>
+    </div>
+
+    <div class="current" aria-live="polite" aria-atomic="true">
+      <div class="kicker" id="currentKicker">¿Preparados?</div>
+      <img class="item-image" id="currentImage" alt="" hidden>
+      <div class="item-name" id="currentName">¡Vamos a jugar!</div>
+      <div class="item-sub" id="currentSub">Pulsa «Comenzar partida» para empezar.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="nextBtn" type="button">▶ Comenzar partida</button>
+      <button class="btn btn-secondary" id="bingoBtn" type="button" disabled>🏆 ¿Alguien cantó BINGO?</button>
+    </div>
+    <div class="small-actions">
+      <button class="btn btn-soft" id="repeatBtn" type="button" disabled>🔊 Repetir último</button>
+      <button class="btn btn-soft" id="newBtn" type="button">🔀 Nueva partida</button>
+    </div>
+
+    <div class="auto-box">
+      <div class="auto-controls">
+        <div>
+          <label for="displayDuration">Tiempo de cada objeto</label>
+          <select id="displayDuration">
+            <option value="3">3 segundos</option>
+            <option value="5" selected>5 segundos</option>
+            <option value="7">7 segundos</option>
+            <option value="10">10 segundos</option>
+            <option value="15">15 segundos</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="autoBtn" type="button">▶ Llamada automática</button>
+      </div>
+      <p class="voice-note">La voz anuncia el objeto y, al terminar, comienza el tiempo en pantalla. Después sale automáticamente el siguiente.</p>
+    </div>
+
+    <div class="voice-box">
+      <div class="voice-head">
+        <strong>🎙️ Voz del juego</strong>
+        <span class="voice-status" id="voiceStatus">Buscando voces…</span>
+      </div>
+      <div class="voice-controls">
+        <select id="voiceSelect" aria-label="Seleccionar voz en español"><option value="">Buscando voces en español…</option></select>
+        <button class="btn btn-secondary" id="testVoiceBtn" type="button">Probar voz</button>
+      </div>
+      <p class="voice-note" id="voiceNote">Elige una voz instalada en este dispositivo. Las voces latinoamericanas disponibles dependen del móvil o navegador.</p>
+    </div>
+  </section>
+
+  <section class="panel history" aria-label="Historial de objetos">
+    <div class="section-title"><h2>📋 Objetos que ya salieron</h2><span id="historyCount">0 de 26</span></div>
+    <div class="history-list" id="historyList"><span class="empty">Todavía no hemos cantado ningún objeto.</span></div>
+  </section>
+  <p class="footer">Cada objeto sale una sola vez por partida. Cada nueva ronda mezcla nuevamente las 26 tarjetas.</p>
+</main>
+
+<div class="modal-backdrop" id="bingoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="big">🙋‍♀️ 🎉</div>
+    <h2 id="modalTitle">¿Alguien cantó BINGO?</h2>
+    <p>La partida está en pausa. Elige qué hacemos:</p>
+    <div class="modal-buttons">
+      <button class="btn btn-primary" id="confirmBingoBtn" type="button">🏆 ¡BINGO! Felicitar y empezar otra ronda</button>
+      <button class="btn btn-secondary" id="continueBtn" type="button">▶ CONTINUAR la partida</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const ITEMS = [
+    {name:'Tren de juguete', image:'images/tren-de-juguete.png'},
+    {name:'Bloques', image:'images/bloques.png'},
+    {name:'Arcoíris', image:'images/arcoiris.png'},
+    {name:'Caballito mecedor', image:'images/caballito-mecedor.png'},
+    {name:'Biberón', image:'images/biberon.png'},
+    {name:'Gorro', image:'images/gorro.png'},
+    {name:'Moisés', image:'images/moises.png'},
+    {name:'Silla alta', image:'images/silla-alta.png'},
+    {name:'Silla para auto', image:'images/silla-para-auto.png'},
+    {name:'Libro de cuentos', image:'images/libro-de-cuentos.png'},
+    {name:'Vaso con asas', image:'images/vaso-con-asas.png'},
+    {name:'Patito de goma', image:'images/patito-de-goma.png'},
+    {name:'Cojín de estrella', image:'images/cojin-de-estrella.png'},
+    {name:'Móvil', image:'images/movil.png'},
+    {name:'Osito de peluche', image:'images/osito-de-peluche.png'},
+    {name:'Broche', image:'images/broche.png'},
+    {name:'Coche', image:'images/coche.png'},
+    {name:'Calcetines', image:'images/calcetines.png'},
+    {name:'Saquito', image:'images/saquito.png'},
+    {name:'Babero', image:'images/babero.png'},
+    {name:'Zapatitos', image:'images/zapatitos.png'},
+    {name:'Aros apilables', image:'images/aros-apilables.png'},
+    {name:'Cuna', image:'images/cuna.png'},
+    {name:'Cesta de juguetes', image:'images/cesta-de-juguetes.png'},
+    {name:'Chupón', image:'images/chupon.png'},
+    {name:'Sonaja', image:'images/sonaja.png'}
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    calledCount:$('calledCount'), remainingCount:$('remainingCount'), currentKicker:$('currentKicker'),
+    currentImage:$('currentImage'), currentName:$('currentName'), currentSub:$('currentSub'),
+    nextBtn:$('nextBtn'), bingoBtn:$('bingoBtn'), repeatBtn:$('repeatBtn'), newBtn:$('newBtn'),
+    historyCount:$('historyCount'), historyList:$('historyList'), bingoModal:$('bingoModal'),
+    confirmBingoBtn:$('confirmBingoBtn'), continueBtn:$('continueBtn'),
+    voiceStatus:$('voiceStatus'), voiceNote:$('voiceNote'), testVoiceBtn:$('testVoiceBtn'), voiceSelect:$('voiceSelect'), displayDuration:$('displayDuration'), autoBtn:$('autoBtn')
+  };
+
+  let order = [];
+  let nextIndex = 0;
+  let called = [];
+  let lastCalled = null;
+  let started = false;
+  let voices = [];
+  let selectedVoice = null;
+  let utterance = null;
+  let autoRunning = false;
+  let autoTimer = null;
+  let timerDeadline = 0;
+  let remainingMs = 0;
+  let autoWasRunning = false;
+  let speechPausedForBingo = false;
+
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function refreshVoices() {
+    if (!('speechSynthesis' in window)) {
+      el.voiceStatus.textContent = 'Voz no disponible';
+      el.voiceNote.textContent = 'Este navegador no ofrece lectura de voz. Prueba con Safari o Chrome actualizado.';
+      el.testVoiceBtn.disabled = true;
+      return;
+    }
+    const previousVoiceURI = selectedVoice?.voiceURI || el.voiceSelect.value;
+    voices = window.speechSynthesis.getVoices() || [];
+    const spanish = voices.filter(v => (v.lang || '').toLowerCase().startsWith('es'));
+    const latinAmerican = spanish.filter(v => /-(CO|MX|US|AR|CL|PE|VE|EC|UY|BO|PY|CR|PA|DO|GT|HN|SV|NI|PR)/i.test(v.lang));
+    const preferred = latinAmerican.length ? latinAmerican : spanish;
+    selectedVoice = voices.find(v => v.voiceURI === previousVoiceURI) || preferred.find(v => v.default) || preferred[0] || null;
+    el.voiceSelect.innerHTML = '';
+    if (spanish.length) {
+      const choices = latinAmerican.length ? [...latinAmerican, ...spanish.filter(v => !latinAmerican.includes(v))] : spanish;
+      choices.forEach(v => {
+        const option = document.createElement('option');
+        option.value = v.voiceURI;
+        option.textContent = `${v.name} (${v.lang})`;
+        el.voiceSelect.appendChild(option);
+      });
+      if (selectedVoice) el.voiceSelect.value = selectedVoice.voiceURI;
+      el.voiceStatus.textContent = selectedVoice ? `Voz disponible · ${selectedVoice.lang}` : 'Voces en español disponibles';
+      el.voiceNote.textContent = 'Las voces latinoamericanas aparecen primero cuando el dispositivo las ofrece. Puedes probar cada una sin registrarte ni pagar.';
+    } else {
+      const option = document.createElement('option');
+      option.value = '';
+      option.textContent = 'Voz predeterminada del dispositivo';
+      el.voiceSelect.appendChild(option);
+      selectedVoice = null;
+      el.voiceStatus.textContent = 'Voz automática del dispositivo';
+      el.voiceNote.textContent = 'No se encontró una voz española en la lista. El navegador intentará usar su voz predeterminada en español.';
+    }
+  }
+
+  function speak(text, onEnd = null) {
+    if (!('speechSynthesis' in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const voiceList = window.speechSynthesis.getVoices() || voices;
+    const selected = selectedVoice || voiceList.find(v => (v.lang || '').toLowerCase().startsWith('es')) || null;
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = selected?.lang || 'es';
+    if (selected) utterance.voice = selected;
+    utterance.rate = 0.92;
+    utterance.pitch = 1.02;
+    utterance.volume = 1;
+    if (onEnd) utterance.onend = onEnd;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function clearAutoTimer(preserveTime = true) {
+    if (autoTimer !== null) {
+      if (preserveTime) remainingMs = Math.max(0, timerDeadline - Date.now());
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function scheduleNext() {
+    if (!autoRunning || !started || nextIndex >= order.length) return;
+    clearAutoTimer(false);
+    const duration = remainingMs > 0 ? remainingMs : Number(el.displayDuration.value) * 1000;
+    remainingMs = 0;
+    timerDeadline = Date.now() + duration;
+    autoTimer = setTimeout(() => {
+      autoTimer = null;
+      remainingMs = 0;
+      callNext();
+    }, duration);
+  }
+
+  function pauseAuto() {
+    autoRunning = false;
+    clearAutoTimer(true);
+    if ('speechSynthesis' in window && window.speechSynthesis.speaking) window.speechSynthesis.pause();
+    el.autoBtn.textContent = '▶ Reanudar automática';
+  }
+
+  function stopAuto() {
+    autoRunning = false;
+    clearAutoTimer(false);
+    remainingMs = 0;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    el.autoBtn.textContent = '▶ Llamada automática';
+  }
+
+  function render() {
+    el.calledCount.textContent = String(called.length);
+    el.remainingCount.textContent = String(ITEMS.length - called.length);
+    el.historyCount.textContent = `${called.length} de ${ITEMS.length}`;
+    el.historyList.innerHTML = '';
+    if (!called.length) {
+      const empty = document.createElement('span');
+      empty.className = 'empty';
+      empty.textContent = 'Todavía no hemos cantado ningún objeto.';
+      el.historyList.appendChild(empty);
+    } else {
+      called.forEach((item, index) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        const number = document.createElement('span');
+        number.className = 'n';
+        number.textContent = `${index + 1}.`;
+        const name = document.createElement('span');
+        name.textContent = item.name;
+        chip.append(number, name);
+        el.historyList.appendChild(chip);
+      });
+    }
+    el.bingoBtn.disabled = !started;
+    el.repeatBtn.disabled = !lastCalled;
+    if (!started) {
+      el.nextBtn.textContent = '▶ Comenzar partida';
+      el.currentKicker.textContent = '¿Preparados?';
+      el.currentImage.hidden = true; el.currentImage.removeAttribute('src'); el.currentImage.alt = '';
+      el.currentName.textContent = '¡Vamos a jugar!';
+      el.currentSub.textContent = 'Pulsa «Comenzar partida» para empezar.';
+    } else if (lastCalled) {
+      el.currentKicker.textContent = `Objeto ${called.length} de ${ITEMS.length}`;
+      el.currentImage.src = lastCalled.image; el.currentImage.alt = lastCalled.name; el.currentImage.hidden = false;
+      el.currentName.textContent = lastCalled.name;
+      el.currentSub.textContent = nextIndex < ITEMS.length ? '¡Este es el objeto que acaba de salir!' : '¡Han salido todos los objetos!';
+      el.nextBtn.textContent = nextIndex < ITEMS.length ? '🎲 Siguiente objeto' : '✅ Ronda completada';
+      el.nextBtn.disabled = nextIndex >= ITEMS.length;
+    } else {
+      el.currentKicker.textContent = 'Partida en marcha';
+      el.currentImage.hidden = true; el.currentImage.removeAttribute('src'); el.currentImage.alt = '';
+      el.currentName.textContent = '¡Que salga el primero!';
+      el.currentSub.textContent = 'Pulsa «Siguiente objeto» cuando todos estén listos.';
+      el.nextBtn.textContent = '🎲 Siguiente objeto';
+      el.nextBtn.disabled = false;
+    }
+    if (!started) el.nextBtn.disabled = false;
+  }
+
+  function startNewRound({ winner = false, afterAnnouncement = null } = {}) {
+    clearAutoTimer(false);
+    remainingMs = 0;
+    order = shuffle(ITEMS);
+    nextIndex = 0;
+    called = [];
+    lastCalled = null;
+    started = true;
+    autoWasRunning = false;
+    speechPausedForBingo = false;
+    el.bingoModal.classList.remove('show');
+    render();
+    const announcement = winner
+      ? '¡Felicitaciones al ganador! Fin de la partida.'
+      : '¡Les deseamos suerte a todos!';
+    speak(announcement, afterAnnouncement);
+  }
+
+  function callNext() {
+    if (!started) {
+      startNewRound({ afterAnnouncement: callNext });
+      return;
+    }
+    if (nextIndex >= order.length) return;
+    const item = order[nextIndex];
+    nextIndex += 1;
+    called.push(item);
+    lastCalled = item;
+    render();
+    speak(`${item.name}.`, () => { if (autoRunning) { if (nextIndex >= order.length) { autoRunning = false; el.autoBtn.textContent = '✓ Ronda completada'; } else scheduleNext(); } });
+    if (autoRunning && !('speechSynthesis' in window)) scheduleNext();
+  }
+
+  el.nextBtn.addEventListener('click', () => {
+    clearAutoTimer(false);
+    remainingMs = 0;
+    callNext();
+  });
+  el.autoBtn.addEventListener('click', () => {
+    if (autoRunning) {
+      pauseAuto();
+      return;
+    }
+    autoRunning = true;
+    el.autoBtn.textContent = '⏸ Pausar automática';
+    if (!started) {
+      startNewRound({ afterAnnouncement: callNext });
+      return;
+    }
+    if (!lastCalled) callNext();
+    else if ('speechSynthesis' in window && window.speechSynthesis.paused) window.speechSynthesis.resume();
+    else scheduleNext();
+  });
+  el.newBtn.addEventListener('click', () => { stopAuto(); startNewRound(); });
+  el.repeatBtn.addEventListener('click', () => { if (lastCalled) { clearAutoTimer(false); speak(`Repetimos: ${lastCalled.name}.`, () => { if (autoRunning) scheduleNext(); }); } });
+  function resumeAfterBingo() {
+    el.bingoModal.classList.remove('show');
+    if (autoWasRunning) {
+      autoRunning = true;
+      el.autoBtn.textContent = '⏸ Pausar automática';
+      if (speechPausedForBingo && 'speechSynthesis' in window && window.speechSynthesis.paused) window.speechSynthesis.resume();
+      else scheduleNext();
+    } else if (speechPausedForBingo && 'speechSynthesis' in window && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    autoWasRunning = false;
+    speechPausedForBingo = false;
+    el.nextBtn.focus();
+  }
+
+  el.bingoBtn.addEventListener('click', () => {
+    if (!started) return;
+    autoWasRunning = autoRunning;
+    speechPausedForBingo = 'speechSynthesis' in window && window.speechSynthesis.speaking;
+    if (autoRunning) pauseAuto();
+    else if (speechPausedForBingo) window.speechSynthesis.pause();
+    el.bingoModal.classList.add('show');
+    el.continueBtn.focus();
+  });
+  el.continueBtn.addEventListener('click', resumeAfterBingo);
+  el.confirmBingoBtn.addEventListener('click', () => { stopAuto(); startNewRound({ winner: true }); });
+  el.voiceSelect.addEventListener('change', () => { selectedVoice = voices.find(v => v.voiceURI === el.voiceSelect.value) || null; if (selectedVoice) { el.voiceStatus.textContent = `Voz seleccionada · ${selectedVoice.lang}`; } });
+  el.testVoiceBtn.addEventListener('click', () => speak('Hola a todos. Esta es la voz del Bingo del Bebé.')); 
+  el.bingoModal.addEventListener('click', (event) => {
+    if (event.target === el.bingoModal && el.bingoModal.classList.contains('show')) resumeAfterBingo();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && el.bingoModal.classList.contains('show')) resumeAfterBingo();
+  });
+
+  refreshVoices();
+  if ('speechSynthesis' in window) window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+  render();
+})();
+</script>
+</body>
+</html>
