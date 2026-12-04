@@ -35,6 +35,8 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
 .game.active{display:block}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:min(67vh,720px);height:min(67vh,720px);background:#f5eef3;border-radius:20px;overflow:hidden;border:1px solid #ead8e2}
 .stage img{display:block;width:100%;height:100%;object-fit:contain;background:#f5eef3}
+.answer-name{display:none;text-align:center;margin:14px 0 4px;color:var(--dark);font-size:clamp(1.5rem,4vw,2.4rem);font-weight:950;letter-spacing:-.02em}
+.answer-name.visible{display:block}
 .number{position:absolute;top:16px;left:16px;width:clamp(58px,10vw,94px);height:clamp(58px,10vw,94px);border-radius:50%;display:grid;place-items:center;background:rgba(129,56,93,.94);color:#fff;font-size:clamp(2rem,5vw,3.4rem);font-weight:950;box-shadow:0 5px 22px #0003;border:3px solid #fff}
 .counter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 8px;color:var(--muted);font-weight:850}
 .counter strong{color:var(--dark);font-variant-numeric:tabular-nums}
@@ -100,28 +102,23 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
       <img id="photo" alt="Fotografía del bebé">
       <div class="number" id="photoNumber">1</div>
     </div>
+    <div class="answer-name" id="answerName" aria-live="polite"></div>
     <div class="counter"><span id="counterText">Fotografía 1 de 10</span><strong id="secondsText">5 s</strong></div>
     <div class="progress"><span id="progressBar"></span></div>
     <div class="controls">
       <button class="btn secondary" id="pauseBtn">⏸ Pausar</button>
       <button class="btn soft" id="skipBtn">Siguiente fotografía →</button>
     </div>
-    <p class="note">Durante la ronda solo se muestran las fotografías y sus números. Los nombres se revelan al revisar.</p>
+    <p class="note" id="gameNote">Durante la ronda solo se muestran las fotografías y sus números. Los nombres se revelan al revisar.</p>
   </section>
 
-  <section class="panel review" id="review">
-    <h2>Respuestas de esta ronda</h2>
-    <p class="subtitle" style="text-align:center;margin-bottom:18px">Estas son las mismas 10 fotografías, en el mismo orden, con sus nombres correctos.</p>
-    <div class="review-grid" id="reviewGrid"></div>
-    <div class="review-actions"><button class="btn primary" id="newRoundBtn">🔀 Comenzar un nuevo juego</button></div>
-  </section>
 </main>
 
 <div class="overlay" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
   <div class="dialog">
     <div class="big">🎉 📸 🎉</div>
     <h2 id="endTitle">¡Ronda terminada!</h2>
-    <p>Ya se han mostrado las 10 fotografías. ¿Qué quieres hacer ahora?</p>
+    <p id="endMessage">Ya se han mostrado las 10 fotografías. ¿Qué quieres hacer ahora?</p>
     <div class="dialog-actions">
       <button class="btn primary" id="reviewBtn">📋 Revisar las respuestas</button>
       <button class="btn secondary" id="anotherBtn">🔀 Comenzar un nuevo juego</button>
@@ -133,8 +130,8 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = { people: [], round: [], index: 0, duration: 5, timer: null, interval: null, deadline: 0, remaining: 0, paused: false, finished: false };
-  const setup = $('setup'), game = $('game'), review = $('review');
+  const state = { people: [], round: [], index: 0, duration: 5, timer: null, interval: null, deadline: 0, remaining: 0, paused: false, finished: false, reviewMode: false };
+  const setup = $('setup'), game = $('game');
   const photo = $('photo'), number = $('photoNumber'), counter = $('counterText');
   const seconds = $('secondsText'), bar = $('progressBar'), overlay = $('endOverlay');
 
@@ -183,7 +180,10 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
     photo.src = person.image;
     photo.alt = 'Fotografía número ' + (state.index + 1);
     number.textContent = String(state.index + 1);
-    counter.textContent = 'Fotografía ' + (state.index + 1) + ' de 10';
+    counter.textContent = (state.reviewMode ? 'Respuesta ' : 'Fotografía ') + (state.index + 1) + ' de 10';
+    $('answerName').textContent = state.reviewMode ? person.name : '';
+    $('answerName').classList.toggle('visible', state.reviewMode);
+    $('gameNote').textContent = state.reviewMode ? 'Respuesta correcta: memoriza quién aparece en cada fotografía.' : 'Durante la ronda solo se muestran las fotografías y sus números. Los nombres se revelan al revisar.';
     $('pauseBtn').textContent = '⏸ Pausar';
     state.paused = false;
     state.remaining = state.duration * 1000;
@@ -199,8 +199,12 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
     state.round = shuffle(state.people).slice(0, 10);
     state.index = 0;
     state.finished = false;
+    state.reviewMode = false;
+    $('reviewBtn').style.display = '';
+    $('anotherBtn').textContent = '🔀 Comenzar un nuevo juego';
+    $('endTitle').textContent = '¡Ronda terminada!';
+    $('endMessage').textContent = 'Ya se han mostrado las 10 fotografías. ¿Qué quieres hacer ahora?';
     setup.style.display = 'none';
-    review.classList.remove('active');
     game.classList.add('active');
     overlay.classList.remove('show');
     showCurrent();
@@ -211,6 +215,8 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
     if (state.index < 9) {
       state.index += 1;
       showCurrent();
+    } else if (state.reviewMode) {
+      finishReview();
     } else {
       finishRound();
     }
@@ -220,6 +226,17 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
     stopTimers();
     state.finished = true;
     game.classList.remove('active');
+    overlay.classList.add('show');
+  }
+
+  function finishReview() {
+    stopTimers();
+    state.finished = true;
+    game.classList.remove('active');
+    $('endTitle').textContent = '¡Respuestas reveladas!';
+    $('endMessage').textContent = 'Has repasado las 10 fotografías y sus nombres. Puedes comenzar otra partida.';
+    $('reviewBtn').style.display = 'none';
+    $('anotherBtn').textContent = '🔀 Comenzar otro juego';
     overlay.classList.add('show');
   }
 
@@ -243,26 +260,12 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
   function showReview() {
     stopTimers();
     overlay.classList.remove('show');
-    game.classList.remove('active');
     setup.style.display = 'none';
-    $('reviewGrid').innerHTML = '';
-    state.round.forEach((person, i) => {
-      const card = document.createElement('article');
-      card.className = 'review-card';
-      const img = document.createElement('img');
-      img.src = person.image;
-      img.alt = person.name;
-      img.loading = 'lazy';
-      const n = document.createElement('div');
-      n.className = 'review-number';
-      n.textContent = 'FOTOGRAFÍA ' + (i + 1);
-      const name = document.createElement('div');
-      name.className = 'review-name';
-      name.textContent = person.name;
-      card.append(img, n, name);
-      $('reviewGrid').appendChild(card);
-    });
-    review.classList.add('active');
+    state.reviewMode = true;
+    state.finished = false;
+    state.index = 0;
+    game.classList.add('active');
+    showCurrent();
   }
 
   $('startBtn').addEventListener('click', startRound);
@@ -271,7 +274,6 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
   $('reviewBtn').addEventListener('click', showReview);
   $('anotherBtn').addEventListener('click', startRound);
   $('newRoundBtn').addEventListener('click', () => {
-    review.classList.remove('active');
     setup.style.display = 'block';
     startRound();
   });
