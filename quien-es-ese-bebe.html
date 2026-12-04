@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b84f83">
+<title>¿Quién es ese bebé? | Bingo del Bebé</title>
+<style>
+:root{--pink:#b84f83;--dark:#81385d;--soft:#f8e8f0;--cream:#fffaf2;--ink:#493b45;--muted:#806f7a;--shadow:0 12px 34px rgba(102,53,79,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#f9e7f0 0,transparent 25rem),radial-gradient(circle at 94% 18%,#e9e2f4 0,transparent 22rem),var(--cream)}
+button,select{font:inherit}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid #5f94b5;outline-offset:3px}
+.app{width:min(100%,1100px);margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.brand{font-size:.76rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--dark)}
+.pill{font-size:.75rem;font-weight:800;color:var(--dark);background:white;padding:8px 12px;border-radius:999px;border:1px solid #f0d3e1}
+header{text-align:center;padding:8px 8px 18px}
+header .icon{font-size:2.4rem}
+h1{margin:4px 0 7px;color:var(--dark);font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.04em}
+.subtitle{margin:0;color:var(--muted);font-weight:600}
+.panel{background:rgba(255,255,255,.88);border:1px solid #f0dce6;border-radius:24px;box-shadow:var(--shadow);padding:clamp(16px,3vw,26px)}
+.setup{max-width:560px;margin:0 auto}
+.setup p{color:var(--muted);line-height:1.5}
+label{display:block;color:var(--dark);font-weight:850;margin:16px 0 7px}
+select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;background:#fff;padding:10px 12px;color:var(--ink)}
+.btn{min-height:52px;padding:12px 18px;border-radius:15px;font-weight:900}
+.primary{color:white;background:linear-gradient(135deg,#c65e91,#a94475);box-shadow:0 7px 17px rgba(184,79,131,.2)}
+.secondary{color:var(--dark);background:#f6e7ee;border:1px solid #eed0df}
+.soft{color:#594b55;background:#f2edf2;border:1px solid #e8dfe7}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.setup .btn{width:100%;margin-top:18px}
+.game{display:none}
+.game.active{display:block}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:min(67vh,720px);height:min(67vh,720px);background:#f5eef3;border-radius:20px;overflow:hidden;border:1px solid #ead8e2}
+.stage img{display:block;width:100%;height:100%;object-fit:contain;background:#f5eef3}
+.number{position:absolute;top:16px;left:16px;width:clamp(58px,10vw,94px);height:clamp(58px,10vw,94px);border-radius:50%;display:grid;place-items:center;background:rgba(129,56,93,.94);color:#fff;font-size:clamp(2rem,5vw,3.4rem);font-weight:950;box-shadow:0 5px 22px #0003;border:3px solid #fff}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 8px;color:var(--muted);font-weight:850}
+.counter strong{color:var(--dark);font-variant-numeric:tabular-nums}
+.progress{height:9px;background:#f0e2e9;border-radius:99px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c65e91,#e6b95d);transition:width .15s linear}
+.controls{display:flex;gap:10px;margin-top:16px}
+.controls .btn{flex:1}
+.note{text-align:center;color:var(--muted);font-size:.82rem;margin:10px 0 0}
+.overlay{display:none;position:fixed;inset:0;z-index:5;background:#34232ebd;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.dialog{width:min(100%,480px);background:#fffafc;border:1px solid #f0dce6;border-radius:25px;padding:25px;text-align:center;box-shadow:0 24px 80px #1e0a163d}
+.dialog .big{font-size:2.7rem}
+.dialog h2{color:var(--dark);margin:8px 0}
+.dialog p{color:var(--muted);line-height:1.5}
+.dialog-actions{display:grid;gap:10px;margin-top:18px}
+.dialog-actions .btn{width:100%}
+.review{display:none;margin-top:18px}
+.review.active{display:block}
+.review h2{text-align:center;color:var(--dark)}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.review-card{background:white;border:1px solid #eedce5;border-radius:17px;padding:10px;box-shadow:0 5px 16px #66354f12}
+.review-card img{width:100%;height:190px;object-fit:contain;background:#f5eef3;border-radius:12px}
+.review-number{font-weight:950;color:var(--pink);font-size:.85rem;margin:9px 2px 2px}
+.review-name{font-weight:900;color:var(--dark);font-size:1.05rem;margin:2px}
+.review-actions{display:flex;justify-content:center;margin:18px 0}
+.error{display:none;color:#9c284d;background:#fff0f3;border:1px solid #efc3d1;border-radius:14px;padding:14px;line-height:1.5}
+@media(max-width:600px){.app{padding:12px}.stage{height:62vh;min-height:340px}.controls{flex-direction:column}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-card img{height:145px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top">
+    <div class="brand">Una celebración para recordar</div>
+    <div class="pill">🩷 Baby shower</div>
+  </div>
+  <header>
+    <div class="icon" aria-hidden="true">🍼 🎀 📸</div>
+    <h1>¿Quién es ese bebé?</h1>
+    <p class="subtitle">¡Pon a prueba tu memoria familiar!</p>
+  </header>
+
+  <section class="panel setup" id="setup">
+    <h2>Preparados para jugar</h2>
+    <p>Verás 10 fotografías seleccionadas al azar. Cada una tendrá un número. Anota el número junto al nombre que creas correcto en tu hoja de respuestas.</p>
+    <label for="duration">Tiempo de cada fotografía</label>
+    <select id="duration">
+      <option value="3">3 segundos</option>
+      <option value="4">4 segundos</option>
+      <option value="5" selected>5 segundos</option>
+      <option value="6">6 segundos</option>
+      <option value="7">7 segundos</option>
+      <option value="8">8 segundos</option>
+      <option value="9">9 segundos</option>
+      <option value="10">10 segundos</option>
+    </select>
+    <button class="btn primary" id="startBtn">▶ Comenzar ronda</button>
+    <p class="note">Se elegirán 10 personas diferentes. Una persona no se repetirá dentro de la misma ronda.</p>
+    <div class="error" id="errorBox"></div>
+  </section>
+
+  <section class="panel game" id="game">
+    <div class="stage">
+      <img id="photo" alt="Fotografía del bebé">
+      <div class="number" id="photoNumber">1</div>
+    </div>
+    <div class="counter"><span id="counterText">Fotografía 1 de 10</span><strong id="secondsText">5 s</strong></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="controls">
+      <button class="btn secondary" id="pauseBtn">⏸ Pausar</button>
+      <button class="btn soft" id="skipBtn">Siguiente fotografía →</button>
+    </div>
+    <p class="note">Durante la ronda solo se muestran las fotografías y sus números. Los nombres se revelan al revisar.</p>
+  </section>
+
+  <section class="panel review" id="review">
+    <h2>Respuestas de esta ronda</h2>
+    <p class="subtitle" style="text-align:center;margin-bottom:18px">Estas son las mismas 10 fotografías, en el mismo orden, con sus nombres correctos.</p>
+    <div class="review-grid" id="reviewGrid"></div>
+    <div class="review-actions"><button class="btn primary" id="newRoundBtn">🔀 Comenzar un nuevo juego</button></div>
+  </section>
+</main>
+
+<div class="overlay" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+  <div class="dialog">
+    <div class="big">🎉 📸 🎉</div>
+    <h2 id="endTitle">¡Ronda terminada!</h2>
+    <p>Ya se han mostrado las 10 fotografías. ¿Qué quieres hacer ahora?</p>
+    <div class="dialog-actions">
+      <button class="btn primary" id="reviewBtn">📋 Revisar las respuestas</button>
+      <button class="btn secondary" id="anotherBtn">🔀 Comenzar un nuevo juego</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const state = { people: [], round: [], index: 0, duration: 5, timer: null, interval: null, deadline: 0, remaining: 0, paused: false, finished: false };
+  const setup = $('setup'), game = $('game'), review = $('review');
+  const photo = $('photo'), number = $('photoNumber'), counter = $('counterText');
+  const seconds = $('secondsText'), bar = $('progressBar'), overlay = $('endOverlay');
+
+  function shuffle(items) {
+    const result = items.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  async function loadPeople() {
+    try {
+      const response = await fetch('personas.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('No se pudo cargar personas.json (HTTP ' + response.status + ').');
+      const data = await response.json();
+      const people = Array.isArray(data) ? data : data.people;
+      if (!Array.isArray(people) || people.length < 10) throw new Error('El archivo personas.json debe contener al menos 10 personas.');
+      state.people = people.filter(p => p && typeof p.name === 'string' && typeof p.image === 'string');
+      if (state.people.length < 10) throw new Error('Hay fotografías sin nombre o sin ruta de imagen en personas.json.');
+      return true;
+    } catch (error) {
+      $('errorBox').style.display = 'block';
+      $('errorBox').textContent = 'No se pudieron cargar las fotografías. Comprueba que personas.json y la carpeta fotos-bebes estén en la raíz del proyecto. Detalle: ' + error.message;
+      $('startBtn').disabled = true;
+      return false;
+    }
+  }
+
+  function stopTimers() {
+    if (state.timer) clearTimeout(state.timer);
+    if (state.interval) clearInterval(state.interval);
+    state.timer = null;
+    state.interval = null;
+  }
+
+  function updateProgress() {
+    const remaining = Math.max(0, state.deadline - Date.now());
+    seconds.textContent = (remaining / 1000).toFixed(1) + ' s';
+    bar.style.width = (100 * (1 - remaining / (state.duration * 1000))) + '%';
+  }
+
+  function showCurrent() {
+    const person = state.round[state.index];
+    photo.src = person.image;
+    photo.alt = 'Fotografía número ' + (state.index + 1);
+    number.textContent = String(state.index + 1);
+    counter.textContent = 'Fotografía ' + (state.index + 1) + ' de 10';
+    $('pauseBtn').textContent = '⏸ Pausar';
+    state.paused = false;
+    state.remaining = state.duration * 1000;
+    state.deadline = Date.now() + state.remaining;
+    updateProgress();
+    state.interval = setInterval(updateProgress, 100);
+    state.timer = setTimeout(nextPhoto, state.remaining);
+  }
+
+  function startRound() {
+    stopTimers();
+    state.duration = Number($('duration').value);
+    state.round = shuffle(state.people).slice(0, 10);
+    state.index = 0;
+    state.finished = false;
+    setup.style.display = 'none';
+    review.classList.remove('active');
+    game.classList.add('active');
+    overlay.classList.remove('show');
+    showCurrent();
+  }
+
+  function nextPhoto() {
+    stopTimers();
+    if (state.index < 9) {
+      state.index += 1;
+      showCurrent();
+    } else {
+      finishRound();
+    }
+  }
+
+  function finishRound() {
+    stopTimers();
+    state.finished = true;
+    game.classList.remove('active');
+    overlay.classList.add('show');
+  }
+
+  function pauseRound() {
+    if (state.finished) return;
+    if (!state.paused) {
+      state.remaining = Math.max(0, state.deadline - Date.now());
+      stopTimers();
+      state.paused = true;
+      $('pauseBtn').textContent = '▶ Reanudar';
+      seconds.textContent = (state.remaining / 1000).toFixed(1) + ' s';
+    } else {
+      state.paused = false;
+      state.deadline = Date.now() + state.remaining;
+      state.interval = setInterval(updateProgress, 100);
+      state.timer = setTimeout(nextPhoto, state.remaining);
+      $('pauseBtn').textContent = '⏸ Pausar';
+    }
+  }
+
+  function showReview() {
+    stopTimers();
+    overlay.classList.remove('show');
+    game.classList.remove('active');
+    setup.style.display = 'none';
+    $('reviewGrid').innerHTML = '';
+    state.round.forEach((person, i) => {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+      const img = document.createElement('img');
+      img.src = person.image;
+      img.alt = person.name;
+      img.loading = 'lazy';
+      const n = document.createElement('div');
+      n.className = 'review-number';
+      n.textContent = 'FOTOGRAFÍA ' + (i + 1);
+      const name = document.createElement('div');
+      name.className = 'review-name';
+      name.textContent = person.name;
+      card.append(img, n, name);
+      $('reviewGrid').appendChild(card);
+    });
+    review.classList.add('active');
+  }
+
+  $('startBtn').addEventListener('click', startRound);
+  $('pauseBtn').addEventListener('click', pauseRound);
+  $('skipBtn').addEventListener('click', nextPhoto);
+  $('reviewBtn').addEventListener('click', showReview);
+  $('anotherBtn').addEventListener('click', startRound);
+  $('newRoundBtn').addEventListener('click', () => {
+    review.classList.remove('active');
+    setup.style.display = 'block';
+    startRound();
+  });
+
+  loadPeople();
+})();
+</script>
+</body>
+</html>

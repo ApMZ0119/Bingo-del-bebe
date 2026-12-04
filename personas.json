@@ -1,0 +1,98 @@
+{
+  "description": "Fotografías del juego ¿Quién es ese bebé?",
+  "roundSize": 10,
+  "people": [
+    {
+      "name": "Albeiro",
+      "image": "fotos-bebes/albeiro.webp"
+    },
+    {
+      "name": "Anibal",
+      "image": "fotos-bebes/anibal.webp"
+    },
+    {
+      "name": "Anibal Jr",
+      "image": "fotos-bebes/anibal-jr.webp"
+    },
+    {
+      "name": "Aranxa",
+      "image": "fotos-bebes/aranxa.webp"
+    },
+    {
+      "name": "Ariadna",
+      "image": "fotos-bebes/ariadna.webp"
+    },
+    {
+      "name": "Ashley",
+      "image": "fotos-bebes/ashley.webp"
+    },
+    {
+      "name": "Axel",
+      "image": "fotos-bebes/axel.webp"
+    },
+    {
+      "name": "Gina",
+      "image": "fotos-bebes/gina.webp"
+    },
+    {
+      "name": "Guillermo",
+      "image": "fotos-bebes/guillermo.webp"
+    },
+    {
+      "name": "Jeronimo",
+      "image": "fotos-bebes/jeronimo.webp"
+    },
+    {
+      "name": "Judith",
+      "image": "fotos-bebes/judith.webp"
+    },
+    {
+      "name": "Leidi",
+      "image": "fotos-bebes/leidi.webp"
+    },
+    {
+      "name": "Manuel",
+      "image": "fotos-bebes/manuel.webp"
+    },
+    {
+      "name": "Martha",
+      "image": "fotos-bebes/martha.webp"
+    },
+    {
+      "name": "Orlando",
+      "image": "fotos-bebes/orlando.webp"
+    },
+    {
+      "name": "Patricia",
+      "image": "fotos-bebes/patricia.webp"
+    },
+    {
+      "name": "Pilly",
+      "image": "fotos-bebes/pilly.webp"
+    },
+    {
+      "name": "Robert",
+      "image": "fotos-bebes/robert.webp"
+    },
+    {
+      "name": "Stephany",
+      "image": "fotos-bebes/stephany.webp"
+    },
+    {
+      "name": "Wilkins",
+      "image": "fotos-bebes/wilkins.webp"
+    },
+    {
+      "name": "William",
+      "image": "fotos-bebes/william.webp"
+    },
+    {
+      "name": "Yowendy",
+      "image": "fotos-bebes/yowendy.webp"
+    },
+    {
+      "name": "Yuli",
+      "image": "fotos-bebes/yuli.webp"
+    }
+  ]
+}

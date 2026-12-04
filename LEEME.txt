@@ -1,0 +1,14 @@
+BINGO DEL BEBÉ - ACTIVOS DEL JUEGO ¿QUIÉN ES ESE BEBÉ?
+
+Contenido:
+- fotos-bebes/: 23 fotografías optimizadas en formato WebP.
+- personas.json: relación entre el nombre de cada persona y su fotografía.
+
+Las imágenes originales del ZIP no se modificaron.
+Para añadir la fotografía que falta:
+1. Añade la nueva imagen optimizada dentro de fotos-bebes/.
+2. Añade una entrada en personas.json con el nombre y la ruta de la imagen.
+3. No cambies los nombres de las propiedades "name" e "image".
+
+El juego elegirá 10 personas diferentes por partida. La selección y el orden
+deben conservarse hasta terminar la revisión de respuestas.
