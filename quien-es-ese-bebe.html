@@ -183,7 +183,7 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
     counter.textContent = (state.reviewMode ? 'Respuesta ' : 'Fotografía ') + (state.index + 1) + ' de 10';
     $('answerName').textContent = state.reviewMode ? person.name : '';
     $('answerName').classList.toggle('visible', state.reviewMode);
-    $('gameNote').textContent = state.reviewMode ? 'Respuesta correcta: memoriza quién aparece en cada fotografía.' : 'Durante la ronda solo se muestran las fotografías y sus números. Los nombres se revelan al revisar.';
+    $('gameNote').textContent = state.reviewMode ? 'Respuesta correcta: esta es la persona que aparece en la fotografía.' : 'Durante la ronda solo se muestran las fotografías y sus números. Los nombres se revelan al revisar.';
     $('pauseBtn').textContent = '⏸ Pausar';
     state.paused = false;
     state.remaining = state.duration * 1000;
@@ -234,7 +234,7 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
     state.finished = true;
     game.classList.remove('active');
     $('endTitle').textContent = '¡Respuestas reveladas!';
-    $('endMessage').textContent = 'Has repasado las 10 fotografías y sus nombres. Puedes comenzar otra partida.';
+    $('endMessage').textContent = 'Has repasado las 10 fotografías, una por una. Puedes comenzar otra partida.';
     $('reviewBtn').style.display = 'none';
     $('anotherBtn').textContent = '🔀 Comenzar otro juego';
     overlay.classList.add('show');
@@ -273,11 +273,6 @@ select{width:100%;min-height:50px;border:1px solid #e5d4df;border-radius:13px;ba
   $('skipBtn').addEventListener('click', nextPhoto);
   $('reviewBtn').addEventListener('click', showReview);
   $('anotherBtn').addEventListener('click', startRound);
-  $('newRoundBtn').addEventListener('click', () => {
-    setup.style.display = 'block';
-    startRound();
-  });
-
   loadPeople();
 })();
 </script>
