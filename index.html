@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f2">
+  <meta name="description" content="Juegos del Baby Shower de Aurora">
+  <title>Baby Shower de Aurora</title>
+  <style>
+    :root{
+      --cream:#fff8f2;--paper:#fffdf9;--coral:#df8b7d;--coral-dark:#b96862;
+      --yellow:#f3d66b;--aqua:#c8e8e4;--teal:#5d9995;--ink:#66534d;
+      --muted:#8d7770;--line:#f0dfd4;--shadow:0 12px 32px rgba(120,83,67,.12)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:22px 16px 34px;
+      font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);
+      background:radial-gradient(circle at 8% 10%,#ffe8df 0,transparent 24rem),
+      radial-gradient(circle at 94% 16%,#e4f2ee 0,transparent 23rem),var(--cream)}
+    .wrap{width:min(100%,920px);margin:0 auto}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);
+      align-items:center;gap:12px;background:rgba(255,253,249,.88);
+      border:1px solid var(--line);border-radius:30px;overflow:hidden;
+      box-shadow:var(--shadow);padding:clamp(16px,3vw,30px)}
+    .art{display:flex;justify-content:center;align-items:center;min-height:300px}
+    .art img{display:block;width:100%;max-width:390px;max-height:560px;object-fit:contain}
+    .welcome{text-align:center;padding:18px 10px}
+    .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+      font-weight:900;color:var(--teal);margin:0 0 12px}
+    h1{font-size:clamp(2rem,5.5vw,3.8rem);line-height:1.04;letter-spacing:-.045em;
+      color:var(--coral-dark);margin:0}
+    h2{font-size:clamp(1.45rem,3vw,2rem);color:var(--coral);margin:10px 0 0}
+    .games{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .game{display:flex;flex-direction:column;align-items:center;text-align:center;
+      padding:24px 20px 22px;border-radius:25px;border:1px solid var(--line);
+      box-shadow:var(--shadow);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+    .game:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(120,83,67,.16)}
+    .bingo{background:#fff0e9}.baby{background:#eaf6f3}
+    .symbol{font-size:2.5rem;line-height:1.2;margin-bottom:8px}
+    .game h3{font-size:1.35rem;margin:0 0 8px}
+    .bingo h3{color:var(--coral-dark)}.baby h3{color:var(--teal)}
+    .game p{margin:0 0 18px;color:var(--muted);line-height:1.45;flex:1}
+    .cta{display:inline-block;padding:13px 20px;border-radius:14px;color:white;
+      font-weight:900;letter-spacing:.02em}
+    .bingo .cta{background:linear-gradient(135deg,#e99b8b,#ce756e)}
+    .baby .cta{background:linear-gradient(135deg,#79b7b0,#528f8b)}
+    footer{text-align:center;color:#a38e85;font-size:.78rem;margin-top:20px}
+    @media(max-width:680px){
+      body{padding:12px 12px 24px}.hero{grid-template-columns:1fr;gap:0;padding:14px}
+      .art{min-height:0;max-height:390px}.art img{max-height:380px;width:auto;max-width:100%}
+      .welcome{padding:10px 8px 18px}.games{grid-template-columns:1fr;gap:12px}
+      .game{padding:20px 16px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" aria-label="Baby Shower de Aurora">
+      <div class="art">
+        <img src="aurora-portada.webp" alt="Ilustración de una unicornio con globos de colores pastel">
+      </div>
+      <div class="welcome">
+        <p class="eyebrow">Una celebración muy especial</p>
+        <h1>¡Bienvenidos!</h1>
+        <h2>Baby Shower de Aurora</h2>
+      </div>
+    </section>
+
+    <nav class="games" aria-label="Elegir juego">
+      <a class="game bingo" href="bingo.html">
+        <div class="symbol" aria-hidden="true">🎀</div>
+        <h3>Bingo del Bebé</h3>
+        <p>¡A jugar y completar los cartones!</p>
+        <span class="cta">ENTRAR AL BINGO</span>
+      </a>
+      <a class="game baby" href="quien-es-ese-bebe.html">
+        <div class="symbol" aria-hidden="true">🍼</div>
+        <h3>¿Quién es ese bebé?</h3>
+        <p>¿Reconoces a tus familiares cuando eran pequeños?</p>
+        <span class="cta">ENTRAR AL JUEGO</span>
+      </a>
+    </nav>
+    <footer>Baby Shower de Aurora</footer>
+  </main>
+</body>
+</html>
